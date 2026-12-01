@@ -2,7 +2,7 @@
 
 [WebPerky](https://webperky.com/) · [Portfolio](https://webperky.com/portfolio)
 
-Six useful, browser-local utilities built with plain HTML, CSS and JavaScript:
+Seven useful, browser-local utilities built with plain HTML, CSS and JavaScript:
 
 - Percentage of a number and percentage change
 - Discount and savings calculator
@@ -10,8 +10,25 @@ Six useful, browser-local utilities built with plain HTML, CSS and JavaScript:
 - Word, Unicode character and line counter
 - JSON validation, formatting and minification
 - URL component encoding and decoding
+- UTM campaign link builder that preserves existing query values and page anchors
 
 No accounts, external libraries, tracking or backend. Input stays in the page; the app does not store it. External links navigate to other websites.
+
+## Build a campaign link
+
+Use [the live UTM builder](https://harshgulatidev.github.io/dailykit/#utm) to label a newsletter, social post or profile link. Enter an HTTP(S) destination, source, medium and campaign. Term and content are optional. Existing campaign tags require explicit replacement, so copying a previously tagged link does not silently mix campaigns. Changing an input clears the old result.
+
+The builder runs locally, makes no network calls and does not measure clicks. Your destination analytics setup determines reporting. Keep personal details and secrets out of public URL tags.
+
+Core JavaScript usage:
+
+```js
+const dailykit = require("./core.js");
+const link = dailykit.campaignLink(
+  "https://example.com/pricing?plan=starter#contact",
+  { source: "linkedin", medium: "social", campaign: "winter_launch" }
+);
+```
 
 ## Run
 
@@ -36,5 +53,9 @@ Labelled controls, keyboard focus indicators, responsive cards and live result a
 ## About
 
 Built by Harsh Gulati at [WebPerky](https://webperky.com/). For a business website, web app or website repair, explore the portfolio and share a focused project brief.
+
+[LinkedIn](https://www.linkedin.com/in/harshgulati-delhi/) · [WebPerky Instagram](https://www.instagram.com/webperky/) · [Facebook](https://www.facebook.com/profile.php?id=61596909754346)
+
+Based in Delhi, India.
 
 MIT licensed. Contributions and bug reports are welcome. Please include inputs, expected output and actual output when reporting a calculation problem.

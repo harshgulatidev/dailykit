@@ -4,4 +4,14 @@ assert.equal(k.discount(1200,20),960);assert.equal(k.discount(100,100),0);assert
 assert.equal(k.convert(1,'in','cm'),2.54);assert.equal(k.convert(1,'mi','m'),1609.344);assert.equal(k.convert(0,'m','ft'),0);assert.throws(()=>k.convert(1,'bad','m'));
 assert.deepEqual(k.stats(''),{words:0,characters:0,lines:0});assert.deepEqual(k.stats('hi 🌟\nthere'),{words:3,characters:10,lines:2});assert.equal(k.stats(' a\t b ').words,2);
 assert.equal(k.json('{"a":1}',true),'{"a":1}');assert.throws(()=>k.json('{oops}'));assert.equal(k.decode(k.encode('नमस्ते & a+b')),'नमस्ते & a+b');assert.throws(()=>k.decode('%ZZ'));assert.throws(()=>k.percent(Infinity,1));
-console.log('21 calculation, conversion, text and encoding assertions passed.');
+const campaign={source:'linkedin',medium:'social',campaign:'website review'};
+let link=new URL(k.campaignLink('https://example.com/pricing?plan=starter#contact',campaign));
+assert.equal(link.origin,'https://example.com');assert.equal(link.searchParams.get('plan'),'starter');assert.equal(link.hash,'#contact');assert.equal(link.searchParams.get('utm_campaign'),'website review');
+assert.equal(link.searchParams.has('utm_term'),false);
+assert.throws(()=>k.campaignLink('/relative',campaign));assert.throws(()=>k.campaignLink('javascript:alert(1)',campaign));assert.throws(()=>k.campaignLink('https://user:secret@example.com/',campaign));assert.throws(()=>k.campaignLink('https://example.com/%ZZ',campaign));assert.throws(()=>k.campaignLink('https://example.com/',{...campaign,source:' '}));
+assert.throws(()=>k.campaignLink('https://example.com/?utm_source=old',campaign));
+link=new URL(k.campaignLink('https://example.com/?UTM_SOURCE=old&utm_source=duplicate&utm_content=stale&keep=1',{...campaign,content:'button & hero'},true));
+assert.equal(link.searchParams.has('UTM_SOURCE'),false);assert.equal(link.searchParams.getAll('utm_source').length,1);assert.equal(link.searchParams.get('utm_content'),'button & hero');assert.equal(link.searchParams.get('keep'),'1');
+link=new URL(k.campaignLink('https://example.com/?utm_content=old',campaign,true));assert.equal(link.searchParams.has('utm_content'),false);
+link=new URL(k.campaignLink('https://example.com/',{source:'ईमेल',medium:'newsletter',campaign:'जुलाई'}));assert.equal(link.searchParams.get('utm_campaign'),'जुलाई');
+console.log('PASS: calculators, text utilities and campaign links, including duplicate tags, preserved query/hash, Unicode, credentials and unsafe protocols.');
